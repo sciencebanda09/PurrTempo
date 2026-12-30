@@ -75,6 +75,7 @@ footer{padding:28px 0;border-top:1px solid;font-size:14px}
 <footer>PurrTempo · MIT licensed<a href="https://github.com/sciencebanda09/PurrTempo/issues">Report an issue ↗</a></footer>
 <script>
 const cat=document.querySelector("#pet img"), coats=document.querySelector("#coats")
+for(let i=0;i<6;i++)for(const f of ["0","1","2","3","b"]){const img=new Image();img.src="cat"+i+f+".svg"}
 let coat=0, side=1, idle=0, tapped=0, reset, blinkEnd=0, nextBlink=4200, nextIdle=440
 function frame(paw){cat.src="cat"+coat+paw+".svg"}
 function tap(){
