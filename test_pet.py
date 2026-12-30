@@ -66,6 +66,12 @@ class PetTests(unittest.TestCase):
             pet = Pet(QSettings(path, QSettings.IniFormat))
             pet.show()
             app.processEvents()
+            pet.configure()
+            app.processEvents()
+            pet.dialog.close()
+            app.processEvents()
+            self.assertTrue(pet.isVisible())
+            self.assertFalse(app.quitOnLastWindowClosed())
             if sys.platform == "win32":
                 import ctypes
                 from ctypes import wintypes

@@ -39,6 +39,9 @@ QDialog QWidget {font-family: sans-serif}
 class Pet(QWidget):
     def __init__(self, settings):
         super().__init__(None, Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Tool)
+        app = QApplication.instance()
+        if app:
+            app.setQuitOnLastWindowClosed(False)
         self.setAttribute(Qt.WA_TranslucentBackground)
         if sys.platform == "darwin":
             self.setAttribute(Qt.WA_MacAlwaysShowToolWindow)
@@ -105,6 +108,7 @@ class Pet(QWidget):
 
     def make_dialog(self):
         self.dialog = QDialog(self)
+        self.dialog.setAttribute(Qt.WA_QuitOnClose, False)
         self.dialog.setWindowTitle("PurrTempo")
         self.dialog.setMinimumWidth(355)
         outer = QVBoxLayout(self.dialog)
@@ -394,6 +398,7 @@ class Pet(QWidget):
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
+    app.setQuitOnLastWindowClosed(False)
     app.setStyleSheet(STYLE)
     widget = Pet(QSettings("PurrTempo", "PurrTempo"))
     app.aboutToQuit.connect(widget.sound.close)
