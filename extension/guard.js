@@ -27,7 +27,7 @@
       .angry { opacity:0; animation:angry 3200ms linear both; }
       .anger { opacity:0; animation:anger 3200ms linear both; }
       .keyboard { animation:keyboardfade 3200ms linear both; }
-      .xbutton { animation:hit 3200ms ease-in-out both; }
+      .xbutton { transform-box:view-box; transform-origin:868px 150px; animation:hit 3200ms ease-in-out both; }
       .pressarm { opacity:0; transform-box:view-box; transform-origin:776px 184px; animation:press 3200ms ease-in-out both; }
       .vein { opacity:0; animation:vein 3200ms linear both; }
       @keyframes walk {

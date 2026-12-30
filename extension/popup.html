@@ -1,14 +1,326 @@
 <!doctype html>
+<html lang="en">
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PurrTempo Focus Guard</title>
 <style>
-body{width:290px;background:#292437;color:#fff5df;padding:14px;font:14px system-ui}
-input,button{padding:9px;border:none;border-radius:8px;font:inherit}
-button{background:#a1efcf;cursor:pointer}div{display:flex;align-items:center;justify-content:space-between;margin-top:10px;overflow-wrap:anywhere;gap:6px}
-p{color:#d8caed}h2{margin-top:0}
+  :root {
+    color-scheme: dark;
+    --bg: #211c2d;
+    --card: #2d273d;
+    --ink: #fff7e8;
+    --muted: #c9bfdc;
+    --soft: #a79bbb;
+    --mint: #a1efcf;
+    --mint-ink: #1e2a26;
+    --coral: #ff6b86;
+    --lavender: #e4d6fb;
+    --line: rgba(255, 255, 255, .10);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    width: 348px;
+    background: radial-gradient(circle at 100% 0, #3a2f57 0, transparent 42%), var(--bg);
+    color: var(--ink);
+    font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  button, input { font: inherit; }
+  button { cursor: pointer; }
+  button:disabled, input:disabled { cursor: not-allowed; }
+  button:focus-visible, input:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--lavender);
+    outline-offset: 2px;
+  }
+  .app { padding: 15px 16px 14px; }
+  .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .brand { display: flex; align-items: center; gap: 9px; }
+  .brand img { width: 38px; height: 38px; border-radius: 11px; display: block; }
+  h1 { margin: 0; font-size: 17px; line-height: 1.1; letter-spacing: -.02em; }
+  .eyebrow {
+    margin: 2px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .status-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 11px;
+    background: rgba(255, 255, 255, .05);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex: none;
+    background: #8d849e;
+  }
+  .dot[data-tone="ready"] { background: var(--mint); box-shadow: 0 0 0 4px rgba(161, 239, 207, .12); }
+  .dot[data-tone="focus"] { background: var(--coral); box-shadow: 0 0 0 4px rgba(255, 107, 134, .16); }
+  .dot[data-tone="warn"] { background: #ffd166; box-shadow: 0 0 0 4px rgba(255, 209, 102, .12); }
+  .label {
+    display: block;
+    color: var(--soft);
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  #status { margin: 1px 0 0; font-size: 13px; font-weight: 700; }
+  .protection {
+    width: 100%;
+    margin-top: 11px;
+    padding: 12px 14px;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    background: var(--mint);
+    color: var(--mint-ink);
+    font-size: 15px;
+    font-weight: 800;
+    box-shadow: 0 3px 0 #6fbfa0;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .protection:hover:not(:disabled) { background: #b8f5dd; }
+  .protection:active:not(:disabled) { transform: translateY(1px); box-shadow: 0 2px 0 #6fbfa0; }
+  .protection.is-on {
+    background: #342d46;
+    color: var(--ink);
+    border-color: rgba(255, 255, 255, .18);
+    box-shadow: none;
+  }
+  .protection.is-on:hover:not(:disabled) { background: #3b334f; border-color: rgba(255, 107, 134, .7); color: #ffd7df; }
+  .protection.is-on:active:not(:disabled) { transform: none; box-shadow: none; }
+  .protection:disabled { opacity: .6; box-shadow: none; }
+  .hint { margin: 8px 2px 11px; color: var(--muted); font-size: 12px; line-height: 1.4; }
+  .current {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 11px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+  }
+  .current-text { min-width: 0; }
+  #current-host {
+    display: block;
+    max-width: 174px;
+    margin-top: 2px;
+    overflow: hidden;
+    font-size: 13.5px;
+    font-weight: 750;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .secondary {
+    flex: none;
+    padding: 8px 11px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: var(--mint);
+    color: var(--mint-ink);
+    font-size: 12.5px;
+    font-weight: 750;
+    white-space: nowrap;
+  }
+  .secondary:hover:not(:disabled) { background: #b8f5dd; }
+  .secondary:disabled { opacity: .4; }
+  .secondary.is-blocked {
+    background: rgba(255, 255, 255, .07);
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  .secondary.is-blocked:hover:not(:disabled) { background: rgba(255, 255, 255, .12); }
+  .sites { margin-top: 13px; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; margin: 0 2px 7px; }
+  h2 { margin: 0; font-size: 13px; font-weight: 800; letter-spacing: .01em; }
+  #site-count { color: var(--soft); font-size: 11.5px; font-weight: 650; }
+  .presets { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .preset {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 7px 10px;
+    background: rgba(255, 255, 255, .045);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
+  .preset:hover { background: rgba(255, 255, 255, .075); border-color: var(--line); }
+  .preset:has(input:disabled) { opacity: .45; cursor: not-allowed; }
+  .preset:has(input:disabled):hover { background: rgba(255, 255, 255, .045); border-color: transparent; }
+  .preset input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .switch {
+    position: relative;
+    flex: none;
+    width: 30px;
+    height: 18px;
+    border-radius: 999px;
+    background: #514862;
+    transition: background .15s;
+  }
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--ink);
+    transition: transform .15s, background .15s;
+  }
+  .preset input:checked + .switch { background: var(--mint); }
+  .preset input:checked + .switch::after { transform: translateX(12px); background: #23312c; }
+  .preset input:focus-visible + .switch { outline: 2px solid var(--lavender); outline-offset: 2px; }
+  .more {
+    margin-top: 10px;
+    background: rgba(255, 255, 255, .035);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--muted); font-size: 17px; line-height: 1; }
+  details[open] summary::after { content: "\2212"; }
+  .more-body { padding: 0 12px 12px; }
+  .more-body p { margin: 0 0 8px; color: var(--muted); font-size: 12px; }
+  #custom-form { display: flex; gap: 6px; }
+  #custom-input {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 9px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 13px;
+  }
+  #custom-input::placeholder { color: #8f84a3; }
+  #custom-input:focus { border-color: var(--lavender); }
+  #custom-input:disabled { opacity: .45; }
+  #custom-form .secondary { padding: 8px 10px; }
+  .custom-list { display: grid; gap: 5px; margin: 9px 0 0; padding: 0; list-style: none; }
+  .custom-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 8px;
+    background: rgba(255, 255, 255, .05);
+    border-radius: 8px;
+    font-size: 12.5px;
+    overflow-wrap: anywhere;
+  }
+  .custom-list li.empty { padding: 2px 0; background: none; color: var(--soft); font-style: italic; }
+  .remove {
+    flex: none;
+    padding: 2px 4px;
+    border: 0;
+    background: transparent;
+    color: #ffb3c0;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .remove:hover { text-decoration: underline; }
+  .notice { min-height: 17px; margin: 8px 2px 0; color: var(--mint); font-size: 12px; font-weight: 600; }
+  .notice:empty { visibility: hidden; }
+  .notice[data-tone="error"] { color: #ffb3c0; }
+  .notice[data-tone="info"] { color: var(--lavender); }
+  footer {
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    color: var(--soft);
+    font-size: 11.5px;
+    line-height: 1.45;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
 </style>
-<h2>PurrTempo</h2>
-<p id="status">Checking local timer…</p>
-<form><input required placeholder="example.com" aria-label="Domain" maxlength="253"> <button>Add</button></form>
-<p>Includes subdomains. During focus, a cat walks over to swat selected sites shut. Enable focus guard under Sites in the desktop app.</p>
-<section></section>
+<body>
+<main class="app">
+  <header class="top">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="" width="38" height="38">
+      <div>
+        <h1>PurrTempo</h1>
+        <p class="eyebrow">Focus Guard</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="status-card" aria-label="Protection status">
+    <span class="dot" id="dot" data-tone="off" aria-hidden="true"></span>
+    <div>
+      <span class="label">Status</span>
+      <p id="status" role="status" aria-live="polite">Checking…</p>
+    </div>
+  </section>
+
+  <button class="protection" id="protection" type="button" aria-pressed="false">Turn on protection</button>
+  <p class="hint" id="protection-hint">Turn on protection once, then choose the sites to close during focus.</p>
+
+  <section class="current" aria-label="Current website">
+    <div class="current-text">
+      <span class="label">This tab</span>
+      <strong id="current-host">Checking…</strong>
+    </div>
+    <button class="secondary" id="block-current" type="button" disabled>Block this site</button>
+  </section>
+
+  <section class="sites" aria-labelledby="sites-title">
+    <div class="section-head">
+      <h2 id="sites-title">Block during focus</h2>
+      <span id="site-count">0 on</span>
+    </div>
+    <div class="presets" id="presets"></div>
+  </section>
+
+  <details class="more">
+    <summary>More options</summary>
+    <div class="more-body">
+      <p>Add any other website. Subdomains are included.</p>
+      <form id="custom-form" autocomplete="off">
+        <input id="custom-input" placeholder="example.com" aria-label="Website address" maxlength="253" spellcheck="false" disabled>
+        <button class="secondary" id="custom-add" type="submit" disabled>Add site</button>
+      </form>
+      <ul class="custom-list" id="custom-list" aria-label="Other blocked websites"></ul>
+    </div>
+  </details>
+
+  <p class="notice" id="notice" role="status" aria-live="polite"></p>
+  <footer>Close selected sites during a PurrTempo focus session. Start focusing in the desktop app.</footer>
+</main>
 <script src="popup.js"></script>
+</body>
+</html>

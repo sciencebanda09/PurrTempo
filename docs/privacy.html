@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — PurrTempo</title>
+<meta name="description" content="How PurrTempo and the PurrTempo Focus Guard browser extension handle your data.">
+<link rel="icon" href="cat00.svg">
+<style>
+  *{box-sizing:border-box}html{scroll-behavior:smooth}
+  body{margin:0;color:#302638;background:#fffaf0;font:17px/1.65 system-ui,sans-serif}
+  a{color:#5d3ba3;text-underline-offset:4px}
+  nav,main,footer{width:min(860px,90%);margin:auto}
+  nav,footer{display:flex;align-items:center;justify-content:space-between;gap:18px}
+  nav{padding:26px 0}
+  .brand{display:flex;align-items:center;gap:9px;font-size:23px;font-weight:900;letter-spacing:-.03em;text-decoration:none;color:inherit}
+  .brand img{width:50px}
+  nav .links{display:flex;gap:18px;font-size:15px;font-weight:700}
+  nav .links a{text-decoration:none;color:inherit}
+  main{padding:30px 0 64px}
+  h1{font-size:clamp(42px,7vw,68px);line-height:1;letter-spacing:-.055em;margin:0 0 12px}
+  .date{color:#6a6075;font-size:15px;margin:0 0 34px}
+  h2{font-size:26px;line-height:1.15;letter-spacing:-.035em;margin:38px 0 10px}
+  h3{font-size:18px;margin:24px 0 6px}
+  p,li{color:#51475c;max-width:72ch}
+  ul{padding-left:22px}
+  li{margin:7px 0}
+  .summary{background:#e4d6fb;border:2px solid;border-radius:20px;padding:20px 24px;margin:0 0 8px}
+  .summary p{margin:0;color:#302638;font-weight:600}
+  code{background:#f0e8fa;border-radius:6px;padding:2px 6px;font-size:14px}
+  footer{padding:28px 0;border-top:1px solid;font-size:14px;flex-wrap:wrap}
+  @media(max-width:640px){nav .links a:first-child{display:none}}
+</style>
+<nav>
+  <a class="brand" href="./"><img src="cat00.svg" alt="">PurrTempo</a>
+  <div class="links"><a href="./">Home</a><a href="https://github.com/sciencebanda09/PurrTempo">GitHub ↗</a></div>
+</nav>
+<main>
+  <h1>Privacy Policy</h1>
+  <p class="date">Effective December 30, 2026</p>
+
+  <div class="summary">
+    <p>Short version: PurrTempo has no accounts, no analytics, and no ads. The desktop app keeps your settings on your computer. The Focus Guard extension keeps your chosen site list in your browser and talks only to the PurrTempo app on your own computer. Nothing is sold or sent to us.</p>
+  </div>
+
+  <h2>What this policy covers</h2>
+  <p>This policy explains how the PurrTempo desktop app and the optional PurrTempo Focus Guard browser extension for Chrome and Microsoft Edge handle information. Both are open source; you can inspect the code in the <a href="https://github.com/sciencebanda09/PurrTempo">PurrTempo repository</a>.</p>
+
+  <h2>PurrTempo desktop app</h2>
+  <p>PurrTempo is a local desktop companion. It does not require an account and does not connect to our servers.</p>
+  <ul>
+    <li><strong>Settings and progress.</strong> Tasks, timer lengths, sound and coat choices, unlocked outfits, window position, and completed-session counts are stored locally using your operating system's settings storage. They stay on your device until you change them, reset them, or remove the app's local data.</li>
+    <li><strong>Activity signals.</strong> To animate the cat and play switch sounds, PurrTempo reacts to keyboard and mouse activity. It does not record which keys you press, what you type, clipboard contents, screenshots, or audio. You can turn tapping off in the app.</li>
+    <li><strong>Local focus signal.</strong> When Focus Guard is enabled in the app's Sites settings, PurrTempo listens only on the loopback address <code>127.0.0.1:47321</code>. Local browser extensions can ask whether a focus session is active and can report that a guarded tab was blocked. This address is reachable only from your own computer, not from the internet.</li>
+  </ul>
+
+  <h2>PurrTempo Focus Guard extension</h2>
+  <p>Focus Guard is an optional browser extension that closes websites you choose during a PurrTempo focus session.</p>
+  <ul>
+    <li><strong>Your site list.</strong> The websites you switch on in the popup, or add under More options, are stored in your browser's local extension storage. This list stays on your device. It is not synced to us or anyone else.</li>
+    <li><strong>Website access.</strong> The extension asks for one optional permission when you click <strong>Turn on protection</strong>: access to websites (<code>*://*/*</code>). That permission lets Focus Guard place its guard on the specific sites you choose and inject it into matching tabs you already have open. It is not used to collect your browsing history. You can turn protection off at any time, which releases that permission, or remove the extension.</li>
+    <li><strong>Current tab button.</strong> When you open the popup, the extension reads the address of the active tab so it can show <strong>Block this site</strong> for that website. The address is not sent anywhere; it is saved to your site list only if you choose to block it.</li>
+    <li><strong>Guard script.</strong> While protection is on and you visit a site on your list, the extension adds a visual overlay and asks the desktop app whether focus is active. If focus is active, it closes the tab after the cat animation and tells the local app to show the angry cat. The guard does not read or transmit page text, messages, form entries, passwords, or media.</li>
+    <li><strong>Permissions explained.</strong> <code>storage</code> keeps your site list locally. <code>scripting</code> registers and injects the guard script. <code>activeTab</code> supports the Block this site button. Access to <code>http://127.0.0.1/*</code> is used only to reach the PurrTempo app on your computer.</li>
+  </ul>
+
+  <h2>What we do not do</h2>
+  <ul>
+    <li>We do not collect, transmit, sell, rent, or share your personal information, browsing history, or website content.</li>
+    <li>We do not use analytics, advertising, tracking pixels, or third-party data brokers.</li>
+    <li>We do not use your data for creditworthiness, lending, or any purpose unrelated to the app's single purpose.</li>
+    <li>The extension does not load or run remote code. All of its code is included in the installed package.</li>
+  </ul>
+
+  <h2>Third-party services</h2>
+  <p>The app and extension do not send data to third-party services. If you visit the PurrTempo website (hosted on GitHub Pages), download a release from GitHub, or install the extension from the Chrome Web Store or Microsoft Edge Add-ons, those platforms may process standard technical information such as your IP address, browser type, or download counts under their own privacy policies. We do not receive your browsing history from them.</p>
+
+  <h2>Children's privacy</h2>
+  <p>PurrTempo is not directed to children under 13. We do not knowingly collect personal information from children.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If this policy changes, we will update the effective date above and note material changes in the project's release notes. Because we do not collect contact information, we cannot notify you individually.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about privacy can be posted at the <a href="https://github.com/sciencebanda09/PurrTempo/issues">PurrTempo issue tracker</a>. Please do not include personal information in public issues.</p>
+</main>
+<footer>PurrTempo · MIT licensed<a href="https://github.com/sciencebanda09/PurrTempo/issues">Report an issue ↗</a></footer>
+</html>

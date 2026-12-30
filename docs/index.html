@@ -37,8 +37,20 @@ h3{font-size:25px}.features p{font-size:16px;margin-bottom:0}
 .platforms{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:32px 0 18px}
 .platforms a{border:2px solid;border-radius:18px;padding:20px;text-decoration:none;font-weight:780;font-size:20px;background:#fff}
 .platforms a:hover{background:#a1efcf}.platforms small{font-weight:500}
+.alt-download{margin:18px 0 0;font-size:15px}
+.guard-card{margin-top:34px;display:flex;align-items:center;justify-content:space-between;gap:30px;padding:28px 30px;background:#e4d6fb;border:2px solid;border-radius:24px;box-shadow:5px 6px #302638}
+.guard-kicker{display:block;color:#5d3ba3;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.guard-card h3{font-size:30px;margin:5px 0 8px}
+.guard-card p{max-width:600px;margin:0;font-size:16px}
+.guard-actions{display:flex;flex-direction:column;gap:11px;min-width:216px}
+.store-button{display:block;padding:13px 18px;border:2px solid #302638;border-radius:13px;background:#302638;color:#fffaf0;font-weight:750;font-size:16px;text-align:center;text-decoration:none}
+.store-button:hover{background:#6946a7}
+.store-button.edge{background:#fffaf0;color:#302638}
+.store-button.edge:hover{background:#a1efcf}
+.guide-link{font-size:14px;font-weight:650;text-align:center}
 footer{padding:28px 0;border-top:1px solid;font-size:14px}
-@media(max-width:800px){.hero,.features{grid-template-columns:1fr;gap:32px}.hero{padding:32px 0 60px}.platforms{grid-template-columns:1fr 1fr}.platforms a{font-size:16px;padding:14px}.brand{font-size:19px}.brand img{width:44px}nav .row a:first-child{display:none}.timer{font-size:25px}.demo{padding-top:22px}footer{flex-wrap:wrap}}
+.footer-links{display:flex;gap:16px;flex-wrap:wrap}
+@media(max-width:800px){.hero,.features{grid-template-columns:1fr;gap:32px}.hero{padding:32px 0 60px}.platforms{grid-template-columns:1fr 1fr}.platforms a{font-size:16px;padding:14px}.brand{font-size:19px}.brand img{width:44px}nav .row a:first-child{display:none}.timer{font-size:25px}.demo{padding-top:22px}.guard-card{flex-direction:column;align-items:stretch;gap:20px;padding:24px}.guard-actions{min-width:0}footer{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <nav><a class="brand" href="./"><img src="cat00.svg" alt="">PurrTempo</a><div class="row"><a href="#downloads">Downloads</a><a href="https://github.com/sciencebanda09/PurrTempo">GitHub ↗</a></div></nav>
@@ -61,18 +73,33 @@ footer{padding:28px 0;border-top:1px solid;font-size:14px}
 <div><h3>Put tabs on pause</h3><p>During focus, the optional <a href="https://github.com/sciencebanda09/PurrTempo#focus-guard">Focus Guard</a> sends an angry cat to swat selected sites shut in Chrome and Edge.</p></div>
 </section>
 <section id="downloads"><h2>Bring your cat home.</h2>
-<p>Choose your desktop, extract the archive, and open PurrTempo. No account needed.</p>
+<p>Choose your desktop. On Windows, run the installer. On macOS and Linux, extract the archive and open PurrTempo. No account needed.</p>
 <div class="platforms">
-<a href="https://github.com/sciencebanda09/PurrTempo/releases/latest/download/PurrTempo-Windows-x64.zip">Windows ↓<small>x64 · ZIP</small></a>
+<a href="https://github.com/sciencebanda09/PurrTempo/releases/latest/download/PurrTempo-Setup.exe">Windows ↓<small>x64 · Installer</small></a>
 <a href="https://github.com/sciencebanda09/PurrTempo/releases/latest/download/PurrTempo-macOS-arm64.zip">macOS ↓<small>Apple silicon · ZIP</small></a>
 <a href="https://github.com/sciencebanda09/PurrTempo/releases/latest/download/PurrTempo-macOS-x64.zip">macOS ↓<small>Intel · ZIP</small></a>
 <a href="https://github.com/sciencebanda09/PurrTempo/releases/latest/download/PurrTempo-Linux-x64.tar.gz">Linux ↓<small>x64 · TAR.GZ</small></a>
 </div>
-<small>Unsigned builds. Wayland features vary by desktop. <a href="https://github.com/sciencebanda09/PurrTempo/releases/latest">Release notes and checksums</a></small>
-<p><a href="https://github.com/sciencebanda09/PurrTempo/releases/latest/download/PurrTempo-Guard.zip">Download Focus Guard</a> · <a href="https://github.com/sciencebanda09/PurrTempo#focus-guard">Setup guide</a></p>
+<small>Unsigned builds. Windows may show a SmartScreen warning: choose More info → Run anyway. Wayland features vary by desktop. <a href="https://github.com/sciencebanda09/PurrTempo/releases/latest">Release notes and checksums</a></small>
+<p class="alt-download"><strong>Prefer no install?</strong> <a href="https://github.com/sciencebanda09/PurrTempo/releases/latest/download/PurrTempo-Windows-x64.zip">Portable Windows ZIP</a> · <a href="https://github.com/sciencebanda09/PurrTempo/releases/latest">All release files</a></p>
+<div class="guard-card" id="guard">
+<div>
+<span class="guard-kicker">Browser companion</span>
+<h3>Focus Guard for Chrome &amp; Edge</h3>
+<p>Choose the sites to pause. During a PurrTempo focus session, a cat walks over and closes them. The Chrome Web Store and Microsoft Edge Add-ons listings are not live yet; until they are, install the package below with the setup guide.</p>
+</div>
+<div class="guard-actions">
+<!-- After store approval, replace this manual-install button with two store buttons:
+<a class="store-button" href="CHROME_WEB_STORE_URL">Add to Chrome</a>
+<a class="store-button edge" href="EDGE_ADDONS_URL">Add to Edge</a>
+-->
+<a class="store-button" href="https://github.com/sciencebanda09/PurrTempo/releases/latest/download/PurrTempo-Guard.zip">Download package</a>
+<a class="guide-link" href="https://github.com/sciencebanda09/PurrTempo#focus-guard">Setup guide</a>
+</div>
+</div>
 </section>
 </main>
-<footer>PurrTempo · MIT licensed<a href="https://github.com/sciencebanda09/PurrTempo/issues">Report an issue ↗</a></footer>
+<footer><span>PurrTempo · MIT licensed</span><span class="footer-links"><a href="privacy.html">Privacy</a><a href="https://github.com/sciencebanda09/PurrTempo/issues">Report an issue ↗</a></span></footer>
 <script>
 const cat=document.querySelector("#pet img"), coats=document.querySelector("#coats")
 for(let i=0;i<6;i++)for(const f of ["0","1","2","3","b"]){const img=new Image();img.src="cat"+i+f+".svg"}
