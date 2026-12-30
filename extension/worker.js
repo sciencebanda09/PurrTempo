@@ -17,7 +17,7 @@ chrome.runtime.onInstalled.addListener(sync)
 chrome.runtime.onStartup.addListener(sync)
 
 async function state(sender) {
-  if (sender.tab && !await chrome.permissions.contains({
+  if (sender.tab && /^https?:/i.test(sender.url || "") && !await chrome.permissions.contains({
     origins:[new URL(sender.url).origin + "/*"]
   })) return false
   const response = await fetch("http://127.0.0.1:47321/focus", {

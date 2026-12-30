@@ -16,22 +16,37 @@ async function display() {
   }
 }
 const statusLine = document.querySelector("#status")
+async function refreshStatus() {
+  try {
+    const state = await chrome.runtime.sendMessage("state")
+    statusLine.textContent = state == null ? "Desktop guard offline" :
+      state ? "Focus in progress" : "Connected • sites available"
+  } catch {
+    statusLine.textContent = "Desktop guard offline"
+  }
+}
 document.querySelector("form").onsubmit = async event => {
   event.preventDefault()
   const input = document.querySelector("input")
   const host = input.value.trim().toLowerCase()
+    .replace(/^https?:\/\//, "").split("/")[0].replace(/^www\./, "")
   if (!/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(host)) {
     statusLine.textContent = "Enter a domain like example.com"
     return
   }
   const origin = "*://*." + host + "/*"
-  if (await chrome.permissions.request({origins:[origin]})) {
+  let granted = false
+  try {
+    granted = await chrome.permissions.request({origins:[origin]})
+  } catch {}
+  if (granted) {
     input.value = ""
     await display()
+    statusLine.textContent = "Added " + host
+    setTimeout(refreshStatus, 1200)
+  } else {
+    statusLine.textContent = "Permission not granted. Click Add and choose Allow."
   }
 }
 display()
-chrome.runtime.sendMessage("state").then(state => {
-  statusLine.textContent = state == null ? "Desktop guard offline" :
-    state ? "Focus in progress" : "Connected • sites available"
-})
+refreshStatus()
