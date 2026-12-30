@@ -1,0 +1,102 @@
+import tempfile
+import unittest
+import sys
+import socket
+from switches import SWITCHES, synthesize
+from pathlib import Path
+
+from main import QApplication, Pet, QSettings, STYLE, Keyboard
+from timer import Timer
+
+
+class TimerTests(unittest.TestCase):
+    def test_switches(self):
+        for name in SWITCHES:
+            samples = synthesize(name, 1)
+            self.assertGreater(max(samples), 1000)
+            self.assertEqual(samples, synthesize(name, 1))
+
+    def test_pause_and_completion(self):
+        now = 0
+        t = Timer(1, 2, lambda: now)
+        t.toggle()
+        now = 5.5
+        t.toggle()
+        now = 100
+        self.assertEqual(t.seconds(), 55)
+        t.toggle()
+        now = 154.4
+        self.assertFalse(t.tick())
+        now = 155
+        self.assertTrue(t.tick())
+        self.assertFalse(t.tick())
+        self.assertEqual(t.seconds(), 120)
+        self.assertFalse(t.running)
+        t.toggle()
+        now += 120
+        self.assertTrue(t.tick())
+        self.assertEqual(t.phase, 0)
+
+
+class PetTests(unittest.TestCase):
+    def test_widget(self):
+        app = QApplication.instance() or QApplication([])
+        app.setStyleSheet(STYLE)
+        with tempfile.TemporaryDirectory() as folder:
+            path = str(Path(folder) / "settings.ini")
+            pet = Pet(QSettings(path, QSettings.IniFormat))
+            pet.show()
+            app.processEvents()
+            if sys.platform == "win32":
+                import ctypes
+                from ctypes import wintypes
+                k = Keyboard(app, pet)
+                msg = wintypes.MSG()
+                msg.message = 0xff
+                k.nativeEventFilter(b"windows_generic_MSG", ctypes.addressof(msg))
+                self.assertEqual(pet.paw, 1)
+                app.removeNativeEventFilter(k)
+            elif Keyboard:
+                k = Keyboard(app, pet)
+                app.processEvents()
+            pet.block.setChecked(True)
+            self.assertTrue(pet.guard.isListening())
+
+            def signal():
+                with socket.create_connection(("127.0.0.1", 47321), timeout=2) as client:
+                    client.sendall(b"GET /focus HTTP/1.1\r\nHost: localhost\r\n\r\n")
+                    for _ in range(12):
+                        app.processEvents()
+                    return client.recv(4096).split(b"\r\n\r\n")[1]
+
+            self.assertEqual(signal(), b"false")
+            pet.start.click()
+            self.assertEqual(signal(), b"true")
+            pet.block.setChecked(False)
+            self.assertTrue(pet.timer.running)
+            pet.timer.deadline = 0
+            pet.tray.hide()
+            pet.refresh()
+            self.assertEqual(pet.timer.phase, 1)
+            self.assertTrue(pet.outfit.model().item(1).isEnabled())
+            pet.outfit.setCurrentIndex(1)
+            self.assertEqual(pet.s.value("sessions", type=int), 1)
+            pet.skip()
+            pet.duration(0, 120)
+            self.assertEqual(pet.digits.text(), "120:00")
+            pet.coat.setCurrentIndex(2)
+            for name in ("First", "Second & third"):
+                pet.entry.setText(name)
+                pet.add()
+            pet.items.setCurrentRow(1)
+            pet.promote()
+            self.assertEqual(pet.note.toolTip(), "Second & third")
+            pet.done()
+            pet.s.sync()
+            pet.hide()
+            restored = Pet(QSettings(path, QSettings.IniFormat))
+            self.assertEqual(restored.tasks, ["First"])
+            self.assertEqual(restored.coat.currentIndex(), 2)
+            self.assertEqual(restored.outfit.currentData(), "Bow tie")
+            self.assertEqual(restored.timer.minutes[0], 120)
+            restored.tray.hide()
