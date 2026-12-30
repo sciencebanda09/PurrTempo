@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PurrTempo — A tiny desktop focus companion</title>
+<meta name="description" content="A free, open-source cat that types with you, keeps your focus timer and takes breaks. Download for Windows, macOS and Linux.">
+<link rel="icon" href="cat00.svg">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:#302638;background:#fffaf0;font:17px/1.55 system-ui,sans-serif}
+a{color:inherit;text-underline-offset:4px}button,a{touch-action:manipulation}
+nav,main,footer{width:min(1120px,90%);margin:auto}
+nav,footer,.row,.brand{display:flex;align-items:center;justify-content:space-between;gap:18px}
+nav{padding:26px 0}nav a{text-decoration:none;font-weight:700;font-size:15px}
+.brand{font-size:24px;font-weight:900;letter-spacing:-1px;gap:8px}.brand img{width:60px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;padding:65px 0 85px}
+h1,h2,h3{line-height:1.04;margin:0;letter-spacing:-.055em}
+h1{font-size:clamp(52px,6vw,87px);font-weight:850}
+h1 span{color:#7551b9}
+p{color:#5b5264;max-width:465px}
+.cta{display:inline-flex;align-items:center;gap:22px;padding:16px 24px;border-radius:16px;color:white;background:#332740;text-decoration:none;font-weight:750;box-shadow:0 4px #b198df;margin:12px 0}
+.cta:hover{background:#6946a7}
+small{display:block;font-size:14px}
+.demo{background:radial-gradient(#c3ace6 1px,transparent 1.5px) 0 0/20px 20px,#e4d6fb;border:2px solid;border-radius:34px;position:relative;padding:38px 12px 25px;text-align:center;box-shadow:6px 7px #302638}
+.demo button{cursor:pointer;border:0;background:transparent}
+#pet{display:block;width:min(94%,395px);margin:auto}
+#pet img{width:100%;display:block}
+.timer{background:#302638;color:#fffaf0;margin:-8px auto 24px;border-radius:0 0 26px 26px;width:65%;max-width:288px;font:700 32px monospace;padding:14px;display:flex;align-items:center;gap:18px;justify-content:center}
+.timer b{font:18px system-ui;background:#a1efcf;color:#302638;border-radius:50%;width:40px;line-height:40px}
+#coats{display:flex;justify-content:center;gap:12px;margin:18px auto 6px}
+#coats button{width:30px;height:30px;border:2px solid;border-radius:50%}
+#coats button[aria-pressed=true]{outline:3px solid #302638;outline-offset:3px}
+.demo small{font-weight:650}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;border-block:2px solid;padding:40px 0}
+h3{font-size:25px}.features p{font-size:16px;margin-bottom:0}
+#downloads{padding:72px 0}h2{font-size:clamp(36px,5vw,58px)}
+.platforms{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:32px 0 18px}
+.platforms a{border:2px solid;border-radius:18px;padding:20px;text-decoration:none;font-weight:780;font-size:20px;background:#fff}
+.platforms a:hover{background:#a1efcf}.platforms small{font-weight:500}
+footer{padding:28px 0;border-top:1px solid;font-size:14px}
+@media(max-width:800px){.hero,.features{grid-template-columns:1fr;gap:32px}.hero{padding:32px 0 60px}.platforms{grid-template-columns:1fr 1fr}.platforms a{font-size:16px;padding:14px}.brand{font-size:19px}.brand img{width:44px}nav .row a:first-child{display:none}.timer{font-size:25px}.demo{padding-top:22px}footer{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<nav><a class="brand" href="./"><img src="cat00.svg" alt="">PurrTempo</a><div class="row"><a href="#downloads">Downloads</a><a href="https://github.com/sciencebanda09/PurrTempo">GitHub ↗</a></div></nav>
+<main>
+<section class="hero">
+<div><h1>Focus with a<br><span>little company.</span></h1>
+<p>A tiny desktop cat taps along as you type, keeps your Pomodoro timer, and reminds you when it’s time for a break.</p>
+<a class="cta" href="#downloads">Download for free <span>↓</span></a>
+<small>Open source · Windows, macOS &amp; Linux</small></div>
+<div class="demo">
+<button id="pet" aria-label="Make the cat tap"><img src="cat00.svg" alt="Marmalade cat at a keyboard"></button>
+<div class="timer" aria-label="Preview of the desktop timer"><b>▶</b>25:00</div>
+<small>Type or tap the cat. Pick a look below.</small>
+<div id="coats"></div>
+</div>
+</section>
+<section class="features">
+<div><h3>Find your rhythm</h3><p>Pick a switch sound, adjust the volume, or keep the paws silent. Your cat never records what you type.</p></div>
+<div><h3>Earn a tiny crown</h3><p>Finish focus sessions to unlock a bow tie, a scarf, and a crown. Keep your next task under the timer.</p></div>
+<div><h3>Put tabs on pause</h3><p>The optional <a href="https://github.com/sciencebanda09/PurrTempo#focus-guard">Focus Guard</a> covers sites you choose in Chrome and Edge until your break.</p></div>
+</section>
+<section id="downloads"><h2>Bring your cat home.</h2>
+<p>Choose your desktop, extract the archive, and open PurrTempo. No account needed.</p>
+<div class="platforms">
+<a href="https://github.com/sciencebanda09/PurrTempo/releases/latest/download/PurrTempo-Windows-x64.zip">Windows ↓<small>x64 · ZIP</small></a>
+<a href="https://github.com/sciencebanda09/PurrTempo/releases/latest/download/PurrTempo-macOS-arm64.zip">macOS ↓<small>Apple silicon · ZIP</small></a>
+<a href="https://github.com/sciencebanda09/PurrTempo/releases/latest/download/PurrTempo-macOS-x64.zip">macOS ↓<small>Intel · ZIP</small></a>
+<a href="https://github.com/sciencebanda09/PurrTempo/releases/latest/download/PurrTempo-Linux-x64.tar.gz">Linux ↓<small>x64 · TAR.GZ</small></a>
+</div>
+<small>Unsigned builds. Wayland features vary by desktop. <a href="https://github.com/sciencebanda09/PurrTempo/releases/latest">Release notes and checksums</a></small>
+<p><a href="https://github.com/sciencebanda09/PurrTempo/releases/latest/download/PurrTempo-Guard.zip">Download Focus Guard</a> · <a href="https://github.com/sciencebanda09/PurrTempo#focus-guard">Setup guide</a></p>
+</section>
+</main>
+<footer>PurrTempo · MIT licensed<a href="https://github.com/sciencebanda09/PurrTempo/issues">Report an issue ↗</a></footer>
+<script>
+const cat=document.querySelector("#pet img"), coats=document.querySelector("#coats")
+let coat=0, side=1, reset
+function frame(paw){cat.src="cat"+coat+paw+".svg"}
+function tap(){
+  frame(side)
+  side=3-side
+  clearTimeout(reset)
+  reset=setTimeout(()=>frame(0),150)
+}
+document.querySelector("#pet").onclick=tap
+window.addEventListener("keydown",tap)
+;["Marmalade","Blueberry","Sesame","Mochi"].forEach((name,i)=>{
+  const button=document.createElement("button")
+  button.style.background=["#ffb666","#aaa6f6","#9faab7","#fff5df"][i]
+  button.title=name
+  button.setAttribute("aria-label",name)
+  button.setAttribute("aria-pressed",i===0)
+  button.onclick=()=>{
+    coat=i
+    cat.alt=name+" cat at a keyboard"
+    for(const other of coats.children)other.setAttribute("aria-pressed",button===other)
+    tap()
+  }
+  coats.append(button)
+})
+</script>
+</html>
