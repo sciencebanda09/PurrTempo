@@ -106,6 +106,7 @@ class PetTests(unittest.TestCase):
             self.assertEqual(signal(), b"true")
             self.assertEqual(signal("/blocked"), b"true")
             self.assertTrue(pet.angry)
+            self.assertGreater(pet.angry_until - time.monotonic(), 2.5)
             pet.block.setChecked(False)
             self.assertTrue(pet.timer.running)
             pet.timer.deadline = 0

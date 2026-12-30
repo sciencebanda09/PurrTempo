@@ -258,7 +258,7 @@ class Pet(QWidget):
             self.items.takeItem(self.items.currentRow())
             self.save_tasks()
 
-    def scold(self, seconds=2.4):
+    def scold(self, seconds=3.0):
         self.angry_until = max(self.angry_until, time.monotonic() + seconds)
         self.happy_until = 0
         self.refresh()
