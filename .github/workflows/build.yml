@@ -15,7 +15,7 @@ jobs:
             target: Linux-x64
           - os: windows-latest
             target: Windows-x64
-          - os: macos-15
+          - os: macos-latest
             target: macOS-arm64
           - os: macos-15-intel
             target: macOS-x64
@@ -74,3 +74,4 @@ jobs:
           gh release create "$GITHUB_REF_NAME" --verify-tag --title "PurrTempo $GITHUB_REF_NAME" --notes-file ../RELEASE.md ./*
         env:
           GH_TOKEN: ${{ github.token }}
+

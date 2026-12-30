@@ -2,6 +2,8 @@ import tempfile
 import unittest
 import sys
 import socket
+import select
+import time
 from switches import SWITCHES, synthesize
 from pathlib import Path
 
@@ -65,9 +67,12 @@ class PetTests(unittest.TestCase):
             def signal():
                 with socket.create_connection(("127.0.0.1", 47321), timeout=2) as client:
                     client.sendall(b"GET /focus HTTP/1.1\r\nHost: localhost\r\n\r\n")
-                    for _ in range(12):
+                    deadline = time.monotonic() + 5
+                    while time.monotonic() < deadline:
                         app.processEvents()
-                    return client.recv(4096).split(b"\r\n\r\n")[1]
+                        if select.select([client], [], [], .01)[0]:
+                            return client.makefile("rb").read().split(b"\r\n\r\n")[1]
+                    self.fail("No response from the local guard")
 
             self.assertEqual(signal(), b"false")
             pet.start.click()

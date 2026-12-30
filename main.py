@@ -40,6 +40,8 @@ class Pet(QWidget):
     def __init__(self, settings):
         super().__init__(None, Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Tool)
         self.setAttribute(Qt.WA_TranslucentBackground)
+        if sys.platform == "darwin":
+            self.setAttribute(Qt.WA_MacAlwaysShowToolWindow)
         self.setFixedSize(260, 252)
         self.s = settings
         self.timer = Timer(*(settings.value(k, n, type=int) for k, n in
