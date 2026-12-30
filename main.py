@@ -75,7 +75,7 @@ class Pet(QWidget):
         self.note = QPushButton(self)
         self.note.setGeometry(28, 217, 204, 32)
         self.note.clicked.connect(self.configure)
-        self.setToolTip("Drag to move  •  Right-click for menu")
+        self.setToolTip("Drag to move  •  Click to pet  •  Right-click for menu")
         self.make_dialog()
         self.menu = QMenu(self)
         self.menu.addAction("Tasks and settings", self.configure)
@@ -327,7 +327,9 @@ class Pet(QWidget):
         self.start.setToolTip("Pause" if self.timer.running else "Start")
         self.tray.setToolTip(f"PurrTempo   {phase}   {digits}")
         now = time.monotonic()
-        state = (now % 4 < .17, round(6*math.sin(now*2.5)), now < self.happy_until)
+        cycle = now % 5
+        blink = cycle < .14 or .3 <= cycle < .44
+        state = (blink, round(6*math.sin(now*2.5)), now < self.happy_until)
         if state != (self.blink, self.swing, self.happy):
             self.blink, self.swing, self.happy = state
             self.update()
@@ -354,7 +356,7 @@ class Pet(QWidget):
         painter.drawRoundedRect(34, 139, 192, 73, 24, 24)
         key = (self.paw, self.blink, self.timer.phase, self.outfit.currentData(), self.swing, self.happy)
         if key not in self.frames:
-            if len(self.frames) >= 64:
+            if len(self.frames) >= 160:
                 self.frames.pop(next(iter(self.frames)))
             self.frames[key] = QSvgRenderer(portrait(self.coat.currentText(), *key))
         self.frames[key].render(painter, QRectF(0, 0, 260, 154))
@@ -362,6 +364,7 @@ class Pet(QWidget):
     def mousePressEvent(self, event):
         if event.button() == Qt.LeftButton:
             self.drag = event.globalPosition().toPoint() - self.pos()
+            self.happy_until = max(self.happy_until, time.monotonic() + 1.4)
             self.tap()
             if sys.platform.startswith("linux") and self.windowHandle().startSystemMove():
                 self.drag = None

@@ -6,9 +6,26 @@ import select
 import time
 from switches import SWITCHES, synthesize
 from pathlib import Path
+from xml.etree import ElementTree as ET
 
+from art import COATS, OUTFITS, portrait
 from main import QApplication, Pet, QSettings, STYLE, Keyboard
 from timer import Timer
+
+
+class ArtTests(unittest.TestCase):
+    def test_artwork(self):
+        self.assertEqual(len(COATS), 6)
+        self.assertEqual(len(OUTFITS), 6)
+        for coat in COATS:
+            for outfit in OUTFITS:
+                for mood in ({}, {"happy": True, "swing": 6},
+                             {"rest": True, "swing": -6},
+                             {"paw": 2, "blink": True}):
+                    svg = portrait(coat, outfit=outfit, **mood)
+                    self.assertTrue(svg.startswith(b"<svg"))
+                    ET.fromstring(svg)
+        self.assertIn(b"#ff7999", portrait("Marmalade", happy=True))
 
 
 class TimerTests(unittest.TestCase):

@@ -8,7 +8,7 @@ A free, open-source desktop companion for focused work. [Download a release](htt
 
 Extract the complete archive. Open PurrTempo.exe on Windows, PurrTempo.app on macOS or ./PurrTempo on Linux. Builds are unsigned. macOS may require approval in Privacy & Security. Linux needs a graphical session, libXi, Qt system dependencies and a working audio output for sounds.
 
-Drag the cat, click play to start, and use the three dots for settings. Right-click to skip, reset, hide or quit. Completed focus sessions count toward a bow tie (1), explorer scarf (3) and crown (5). Select an unlocked outfit in Cat. Choose Thock, Click or Cream and adjust the volume. Sound starts muted. The first task appears below the cat. Completing a task triggers a celebration. Paused phases reset if you change their duration. Closing the app stops the timer.
+Drag the cat, click play to start, and use the three dots for settings. Click the cat to pet it and trigger a heart-filled celebration. Right-click to skip, reset, hide or quit. Completed focus sessions count toward a bow tie (1), explorer scarf (3), crown (5), flower crown (7) and wizard hat (10). Select an unlocked outfit in Cat and choose from six coats. Choose Thock, Click or Cream and adjust the volume. Sound starts muted. The first task appears below the cat. Completing a task triggers a celebration. Paused phases reset if you change their duration. Closing the app stops the timer.
 
 ## Focus guard
 

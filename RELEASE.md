@@ -1,5 +1,5 @@
 Choose your desktop archive below. Extract it completely before launching. macOS users can choose arm64 for Apple silicon or x64 for Intel. Desktop builds are unsigned.
 
-Includes four coats, three unlockable outfits, mechanical switch sounds, tasks, focus and break timers, and optional site blocking. Install the separate Guard extension for Chrome or Edge using the [setup guide](https://github.com/sciencebanda09/PurrTempo#focus-guard).
+Includes six coats, five unlockable outfits, extra cute artwork and animations, mechanical switch sounds, tasks, focus and break timers, and optional site blocking. Click the cat to pet it. Install the separate Guard extension for Chrome or Edge using the [setup guide](https://github.com/sciencebanda09/PurrTempo#focus-guard).
 
 Wayland support depends on the compositor. See the README for platform details. SHA256SUMS.txt contains checksums for the desktop and extension downloads.

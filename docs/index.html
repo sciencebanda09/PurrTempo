@@ -57,7 +57,7 @@ footer{padding:28px 0;border-top:1px solid;font-size:14px}
 </section>
 <section class="features">
 <div><h3>Find your rhythm</h3><p>Pick a switch sound, adjust the volume, or keep the paws silent. Your cat never records what you type.</p></div>
-<div><h3>Earn a tiny crown</h3><p>Finish focus sessions to unlock a bow tie, a scarf, and a crown. Keep your next task under the timer.</p></div>
+<div><h3>Earn tiny treasures</h3><p>Finish focus sessions to unlock a bow tie, scarf, crown, flower crown, and wizard hat. Keep your next task under the timer.</p></div>
 <div><h3>Put tabs on pause</h3><p>The optional <a href="https://github.com/sciencebanda09/PurrTempo#focus-guard">Focus Guard</a> covers sites you choose in Chrome and Edge until your break.</p></div>
 </section>
 <section id="downloads"><h2>Bring your cat home.</h2>
@@ -75,19 +75,40 @@ footer{padding:28px 0;border-top:1px solid;font-size:14px}
 <footer>PurrTempo · MIT licensed<a href="https://github.com/sciencebanda09/PurrTempo/issues">Report an issue ↗</a></footer>
 <script>
 const cat=document.querySelector("#pet img"), coats=document.querySelector("#coats")
-let coat=0, side=1, reset
+let coat=0, side=1, idle=0, tapped=0, reset, blinkEnd=0, nextBlink=4200, nextIdle=440
 function frame(paw){cat.src="cat"+coat+paw+".svg"}
 function tap(){
+  tapped=Date.now()
+  blinkEnd=0
   frame(side)
   side=3-side
   clearTimeout(reset)
-  reset=setTimeout(()=>frame(0),150)
+  reset=setTimeout(()=>frame(idle),150)
 }
 document.querySelector("#pet").onclick=tap
 window.addEventListener("keydown",tap)
-;["Marmalade","Blueberry","Sesame","Mochi"].forEach((name,i)=>{
+setInterval(()=>{
+  const now=Date.now()
+  if(now-tapped<250)return
+  if(blinkEnd){
+    if(now>=blinkEnd){blinkEnd=0;frame(idle);nextIdle=now+440}
+    return
+  }
+  if(now>=nextBlink){
+    blinkEnd=now+140
+    nextBlink=now+4260
+    cat.src="cat"+coat+"b.svg"
+    return
+  }
+  if(now>=nextIdle){
+    idle=3-idle
+    frame(idle)
+    nextIdle=now+440
+  }
+},80)
+;["Marmalade","Blueberry","Sesame","Mochi","Strawberry","Matcha"].forEach((name,i)=>{
   const button=document.createElement("button")
-  button.style.background=["#ffb666","#aaa6f6","#9faab7","#fff5df"][i]
+  button.style.background=["#ffb666","#aaa6f6","#9faab7","#fff5df","#ffabc4","#b8e5a4"][i]
   button.title=name
   button.setAttribute("aria-label",name)
   button.setAttribute("aria-pressed",i===0)
