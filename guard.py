@@ -6,6 +6,7 @@ from PySide6.QtCore import QTimer
 class Guard(QTcpServer):
     def __init__(self, pet):
         super().__init__(pet)
+        self.pet = pet
         self.timer = pet.timer
         self.newConnection.connect(self.accept_clients)
 
@@ -24,14 +25,22 @@ class Guard(QTcpServer):
             sock.readyRead.connect(lambda s=sock: self.respond(s))
             self.respond(sock)
 
+    def active(self):
+        t = self.timer
+        return self.isListening() and t.running and not t.phase and t.seconds() > 0
+
     def respond(self, sock):
         if not sock.canReadLine():
             return
-        if not bytes(sock.readLine()).startswith(b"GET /focus HTTP/"):
+        line = bytes(sock.readLine())
+        focus = line.startswith(b"GET /focus HTTP/")
+        blocked = line.startswith(b"GET /blocked HTTP/")
+        if not (focus or blocked):
             sock.abort()
             return
-        t = self.timer
-        active = self.isListening() and t.running and not t.phase and t.seconds() > 0
+        active = self.active()
+        if blocked and active:
+            self.pet.scold()
         sock.write(b"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\n"
                    b"Cache-Control: no-store\r\nConnection: close\r\n\r\n"
                    + (b"true" if active else b"false"))

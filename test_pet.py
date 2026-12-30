@@ -21,11 +21,13 @@ class ArtTests(unittest.TestCase):
             for outfit in OUTFITS:
                 for mood in ({}, {"happy": True, "swing": 6},
                              {"rest": True, "swing": -6},
-                             {"paw": 2, "blink": True}):
+                             {"paw": 2, "blink": True},
+                             {"angry": True, "swing": 4}):
                     svg = portrait(coat, outfit=outfit, **mood)
                     self.assertTrue(svg.startswith(b"<svg"))
                     ET.fromstring(svg)
         self.assertIn(b"#ff7999", portrait("Marmalade", happy=True))
+        self.assertIn(b"#ff5d73", portrait("Marmalade", angry=True))
 
 
 class TimerTests(unittest.TestCase):
@@ -87,9 +89,9 @@ class PetTests(unittest.TestCase):
             pet.block.setChecked(True)
             self.assertTrue(pet.guard.isListening())
 
-            def signal():
+            def signal(path="/focus"):
                 with socket.create_connection(("127.0.0.1", 47321), timeout=2) as client:
-                    client.sendall(b"GET /focus HTTP/1.1\r\nHost: localhost\r\n\r\n")
+                    client.sendall(f"GET {path} HTTP/1.1\r\nHost: localhost\r\n\r\n".encode())
                     deadline = time.monotonic() + 5
                     while time.monotonic() < deadline:
                         app.processEvents()
@@ -98,8 +100,12 @@ class PetTests(unittest.TestCase):
                     self.fail("No response from the local guard")
 
             self.assertEqual(signal(), b"false")
+            self.assertEqual(signal("/blocked"), b"false")
+            self.assertFalse(pet.angry)
             pet.start.click()
             self.assertEqual(signal(), b"true")
+            self.assertEqual(signal("/blocked"), b"true")
+            self.assertTrue(pet.angry)
             pet.block.setChecked(False)
             self.assertTrue(pet.timer.running)
             pet.timer.deadline = 0

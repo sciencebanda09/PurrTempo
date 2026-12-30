@@ -62,6 +62,8 @@ class Pet(QWidget):
         self.swing = 0
         self.happy_until = 0
         self.happy = False
+        self.angry_until = 0
+        self.angry = False
         self.start = QPushButton(self, objectName="start")
         self.start.setGeometry(48, 165, 36, 36)
         self.start.clicked.connect(self.toggle)
@@ -256,6 +258,12 @@ class Pet(QWidget):
             self.items.takeItem(self.items.currentRow())
             self.save_tasks()
 
+    def scold(self, seconds=2.4):
+        self.angry_until = max(self.angry_until, time.monotonic() + seconds)
+        self.happy_until = 0
+        self.refresh()
+        self.update()
+
     def promote(self):
         if self.items.currentRow() > 0:
             self.items.insertItem(0, self.items.takeItem(self.items.currentRow()))
@@ -333,9 +341,9 @@ class Pet(QWidget):
         now = time.monotonic()
         cycle = now % 5
         blink = cycle < .14 or .3 <= cycle < .44
-        state = (blink, round(6*math.sin(now*2.5)), now < self.happy_until)
-        if state != (self.blink, self.swing, self.happy):
-            self.blink, self.swing, self.happy = state
+        state = (blink, round(6*math.sin(now*2.5)), now < self.happy_until, now < self.angry_until)
+        if state != (self.blink, self.swing, self.happy, self.angry):
+            self.blink, self.swing, self.happy, self.angry = state
             self.update()
 
     def tap(self):
@@ -358,9 +366,9 @@ class Pet(QWidget):
         painter.setPen(Qt.NoPen)
         painter.setBrush(QColor("#292437"))
         painter.drawRoundedRect(34, 139, 192, 73, 24, 24)
-        key = (self.paw, self.blink, self.timer.phase, self.outfit.currentData(), self.swing, self.happy)
+        key = (self.paw, self.blink, self.timer.phase, self.outfit.currentData(), self.swing, self.happy, self.angry)
         if key not in self.frames:
-            if len(self.frames) >= 160:
+            if len(self.frames) >= 320:
                 self.frames.pop(next(iter(self.frames)))
             self.frames[key] = QSvgRenderer(portrait(self.coat.currentText(), *key))
         self.frames[key].render(painter, QRectF(0, 0, 260, 154))

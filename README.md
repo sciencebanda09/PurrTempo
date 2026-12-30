@@ -15,9 +15,9 @@ Drag the cat, click play to start, and use the three dots for settings. Click th
 1. Extract [PurrTempo-Guard.zip](https://github.com/sciencebanda09/PurrTempo/releases/latest/download/PurrTempo-Guard.zip) into a permanent folder or use this repository's extension directory.
 2. Go to chrome://extensions or edge://extensions, enable Developer mode, choose Load unpacked and select the folder containing manifest.json.
 3. Open the extension popup, add a bare domain like example.com, click Add, and choose Allow in the browser prompt. This includes subdomains. Remove entries in the popup. If you previously loaded an older copy, click Reload for the extension in chrome://extensions first.
-4. Turn on Sites → Enable focus guard in PurrTempo. Start a focus session. Selected pages are covered and playing media is paused. Pause the timer, take a break or disable the guard to uncover the pages. Resume media manually.
+4. Turn on Sites → Enable focus guard in PurrTempo. Start a focus session. Open a selected page and an angry cat swats its close button: the tab closes after the animation, and the desktop cat glares too. If focus ends before the swat lands, the page stays open. Pause the timer, take a break or disable the guard to remove the guard message. Resume media manually.
 
-This voluntary aid covers ordinary webpages after loading. It does not prevent network requests or enforce parental controls. Protected browser pages and other browsers are outside its scope. The extension only needs access to selected domains and loopback. While enabled the desktop app exposes a boolean focus signal at http://127.0.0.1:47321/focus to local clients. The extension checks this signal on selected pages. No browsing history goes to PurrTempo.
+This voluntary aid covers ordinary webpages after loading. It does not prevent network requests or enforce parental controls. Protected browser pages and other browsers are outside its scope. The extension only needs access to selected domains and loopback. While enabled the desktop app exposes a boolean focus signal at http://127.0.0.1:47321/focus and a local blocked signal at http://127.0.0.1:47321/blocked to local clients. The extension checks the focus signal on selected pages. No browsing history goes to PurrTempo.
 
 ## Privacy and compatibility
 

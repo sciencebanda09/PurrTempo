@@ -47,7 +47,7 @@ OUTFITS = {
 }
 
 
-def portrait(coat, paw=0, blink=False, rest=False, outfit="Plain", swing=0, happy=False):
+def portrait(coat, paw=0, blink=False, rest=False, outfit="Plain", swing=0, happy=False, angry=False):
     fur, stripe = COATS[coat]
     ink = "#302638"
     cream = "#fff5df"
@@ -59,7 +59,10 @@ def portrait(coat, paw=0, blink=False, rest=False, outfit="Plain", swing=0, happ
     eyes += '<ellipse cx="82" cy="90" rx="12" ry="5"/><ellipse cx="178" cy="90" rx="12" ry="5"/></g>'
     eyes += '<path d="M75 88l4 3M82 87l4 3M170 88l4 3M177 87l4 3" stroke="#ff6f99" stroke-width="1.6" opacity=".75"/>'
     for i, x in enumerate((99, 161), 1):
-        if happy:
+        if angry:
+            eyes += f'<ellipse cx="{x}" cy="76" rx="7" ry="8.5" fill="{ink}"/>'
+            eyes += f'<circle cx="{x-2.5}" cy="73" r="2.4" fill="#fff" stroke="none"/>'
+        elif happy:
             eyes += f'<path d="M{x-8} 78q8 -16 16 0" fill="none"/>'
         elif blink or rest:
             eyes += f'<path d="M{x-8} 75q8 7 16 0" fill="none"/>'
@@ -67,6 +70,8 @@ def portrait(coat, paw=0, blink=False, rest=False, outfit="Plain", swing=0, happ
             eyes += f'<ellipse cx="{x}" cy="74" rx="8" ry="10" fill="{ink}"/>'
             eyes += f'<circle cx="{x-3}" cy="70" r="3" fill="#fff" stroke="none"/>'
             eyes += f'<circle cx="{x+3}" cy="78" r="1.5" fill="#fff" stroke="none" opacity=".85"/>'
+    if angry:
+        eyes += f'<path d="M88 62L111 72M172 62L149 72" fill="none" stroke="{ink}" stroke-width="4.4"/>'
 
     paws = ""
     for i, x in enumerate((99, 161), 1):
@@ -90,7 +95,12 @@ def portrait(coat, paw=0, blink=False, rest=False, outfit="Plain", swing=0, happ
                 fill = "#ffd3e0" if paw == 1 else "#a1efcf"
             keys += f'<rect x="{x}" y="{y}" width="{width}" height="7" rx="2.5" fill="{fill}"/>'
 
-    if happy:
+    if angry:
+        extra = f'''<g transform="translate(222 36) rotate({swing * 2})" fill="none" stroke="#ff5d73" stroke-width="3.4" stroke-linecap="round">
+          <path d="M0 -9q5 0 6 5M9 0q0 5 -5 6M0 9q-5 0 -6 -5M-9 0q0 -5 5 -6"/>
+        </g>
+        <path transform="translate(0 {swing // 3})" d="M30 30l5 10M23 44l10 5" stroke="#ff5d73" stroke-width="3" fill="none"/>'''
+    elif happy:
         off = swing // 2
         extra = f'''<g transform="translate(0 {off}) rotate(-12 32 30)">
           <path d="M32 44C8 28 20 10 32 21C44 10 56 28 32 44Z" fill="#ff7999"/>
@@ -122,7 +132,10 @@ def portrait(coat, paw=0, blink=False, rest=False, outfit="Plain", swing=0, happ
           <path d="M237 17q1 8 7 9q-6 1 -7 9q-1 -8 -7 -9q6 -1 7 -9Z" fill="#fff5df" stroke-width="2.2"/>
         </g>'''
 
-    if happy:
+    if angry:
+        mouth = ('<path d="M120 97q10 -12 20 0" fill="none" stroke-width="3.2"/>'
+                 '<path d="M127 92l3 -2 3 2" fill="none" stroke-width="2.2"/>')
+    elif happy:
         mouth = ('<path d="M130 87q-6 11 -12 5M130 87q6 11 12 5" fill="none" stroke-width="3"/>'
                  '<path d="M124 94q6 7 12 0q-6 3 -12 0Z" fill="#ff8fae" stroke-width="2.2"/>')
     else:

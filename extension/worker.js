@@ -25,8 +25,39 @@ async function state(sender) {
   })
   return (await response.json()) === true
 }
+
+async function notifyBlocked(sender) {
+  if (!await state(sender)) return false
+  try {
+    const response = await fetch("http://127.0.0.1:47321/blocked", {
+      cache:"no-store", signal:AbortSignal.timeout(1250), redirect:"error"
+    })
+    return response.ok
+  } catch { return false }
+}
+
+async function closeTab(sender) {
+  if (!sender.tab || sender.tab.id == null) return false
+  if (!await state(sender)) return false
+  try {
+    await chrome.tabs.remove(sender.tab.id)
+    return true
+  } catch { return false }
+}
+
 chrome.runtime.onMessage.addListener((msg, sender, respond) => {
-  if (msg !== "state") return
-  state(sender).then(respond, () => respond(null))
-  return true
+  if (msg === "state") {
+    state(sender).then(respond, () => respond(null))
+    return true
+  }
+  if (msg && typeof msg === "object") {
+    if (msg.type === "blocked") {
+      notifyBlocked(sender).then(respond, () => respond(false))
+      return true
+    }
+    if (msg.type === "closeTab") {
+      closeTab(sender).then(respond, () => respond(false))
+      return true
+    }
+  }
 })
