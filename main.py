@@ -4,7 +4,7 @@ import math
 from datetime import date
 
 from PySide6.QtCore import Qt, QTimer, QSettings, QRectF
-from PySide6.QtGui import QPainter, QColor, QIcon, QPixmap
+from PySide6.QtGui import QPainter, QColor, QIcon, QPixmap, QCursor
 from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import (
     QApplication, QWidget, QDialog, QLabel, QPushButton, QVBoxLayout, QHBoxLayout,
@@ -36,6 +36,14 @@ QDialog QWidget {font-family: sans-serif}
 """
 
 
+def look_towards(dx, dy):
+    dist = math.hypot(dx, dy)
+    if dist < 24:
+        return (0, 0)
+    reach = min(1.0, dist / 140)
+    return (round(4 * dx / dist * reach), round(3 * dy / dist * reach))
+
+
 class Pet(QWidget):
     def __init__(self, settings):
         super().__init__(None, Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Tool)
@@ -64,6 +72,7 @@ class Pet(QWidget):
         self.happy = False
         self.angry_until = 0
         self.angry = False
+        self.look = (0, 0)
         self.start = QPushButton(self, objectName="start")
         self.start.setGeometry(48, 165, 36, 36)
         self.start.clicked.connect(self.toggle)
@@ -106,6 +115,9 @@ class Pet(QWidget):
         self.clock = QTimer(self, interval=125)
         self.clock.timeout.connect(self.refresh)
         self.clock.start()
+        self.eye_clock = QTimer(self, interval=50)
+        self.eye_clock.timeout.connect(self.track_cursor)
+        self.eye_clock.start()
         self.refresh()
 
     def make_dialog(self):
@@ -346,6 +358,15 @@ class Pet(QWidget):
             self.blink, self.swing, self.happy, self.angry = state
             self.update()
 
+    def track_cursor(self):
+        if not self.isVisible():
+            return
+        local = self.mapFromGlobal(QCursor.pos())
+        look = look_towards(local.x() - 130, local.y() - 74)
+        if look != self.look:
+            self.look = look
+            self.update()
+
     def tap(self):
         now = time.monotonic()
         if self.react.isChecked() and now - self.last > .075:
@@ -366,9 +387,10 @@ class Pet(QWidget):
         painter.setPen(Qt.NoPen)
         painter.setBrush(QColor("#292437"))
         painter.drawRoundedRect(34, 139, 192, 73, 24, 24)
-        key = (self.paw, self.blink, self.timer.phase, self.outfit.currentData(), self.swing, self.happy, self.angry)
+        key = (self.paw, self.blink, self.timer.phase, self.outfit.currentData(), self.swing,
+               self.happy, self.angry, *self.look)
         if key not in self.frames:
-            if len(self.frames) >= 320:
+            if len(self.frames) >= 480:
                 self.frames.pop(next(iter(self.frames)))
             self.frames[key] = QSvgRenderer(portrait(self.coat.currentText(), *key))
         self.frames[key].render(painter, QRectF(0, 0, 260, 154))

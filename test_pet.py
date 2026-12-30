@@ -9,7 +9,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from art import COATS, OUTFITS, portrait
-from main import QApplication, Pet, QSettings, STYLE, Keyboard
+from main import QApplication, Pet, QSettings, STYLE, Keyboard, look_towards
 from timer import Timer
 
 
@@ -22,12 +22,20 @@ class ArtTests(unittest.TestCase):
                 for mood in ({}, {"happy": True, "swing": 6},
                              {"rest": True, "swing": -6},
                              {"paw": 2, "blink": True},
-                             {"angry": True, "swing": 4}):
+                             {"angry": True, "swing": 4},
+                             {"look_x": -4, "look_y": 2},
+                             {"look_x": 4, "look_y": -3}):
                     svg = portrait(coat, outfit=outfit, **mood)
                     self.assertTrue(svg.startswith(b"<svg"))
                     ET.fromstring(svg)
         self.assertIn(b"#ff7999", portrait("Marmalade", happy=True))
         self.assertIn(b"#ff5d73", portrait("Marmalade", angry=True))
+        self.assertNotEqual(portrait("Marmalade", look_x=-4), portrait("Marmalade", look_x=4))
+        self.assertEqual(look_towards(0, 0), (0, 0))
+        self.assertLess(look_towards(-200, 0)[0], 0)
+        self.assertGreater(look_towards(200, 0)[0], 0)
+        self.assertLess(look_towards(0, -200)[1], 0)
+        self.assertGreater(look_towards(0, 200)[1], 0)
 
 
 class TimerTests(unittest.TestCase):

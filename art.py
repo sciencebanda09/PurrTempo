@@ -47,7 +47,8 @@ OUTFITS = {
 }
 
 
-def portrait(coat, paw=0, blink=False, rest=False, outfit="Plain", swing=0, happy=False, angry=False):
+def portrait(coat, paw=0, blink=False, rest=False, outfit="Plain", swing=0, happy=False, angry=False,
+             look_x=0, look_y=0):
     fur, stripe = COATS[coat]
     ink = "#302638"
     cream = "#fff5df"
@@ -59,17 +60,19 @@ def portrait(coat, paw=0, blink=False, rest=False, outfit="Plain", swing=0, happ
     eyes += '<ellipse cx="82" cy="90" rx="12" ry="5"/><ellipse cx="178" cy="90" rx="12" ry="5"/></g>'
     eyes += '<path d="M75 88l4 3M82 87l4 3M170 88l4 3M177 87l4 3" stroke="#ff6f99" stroke-width="1.6" opacity=".75"/>'
     for i, x in enumerate((99, 161), 1):
+        px, py = x + look_x, 75 + look_y
         if angry:
-            eyes += f'<ellipse cx="{x}" cy="76" rx="7" ry="8.5" fill="{ink}"/>'
-            eyes += f'<circle cx="{x-2.5}" cy="73" r="2.4" fill="#fff" stroke="none"/>'
+            eyes += f'<ellipse cx="{px}" cy="{py + 1}" rx="7" ry="8.5" fill="{ink}"/>'
+            eyes += f'<circle cx="{px-2.5}" cy="{py - 2}" r="2.4" fill="#fff" stroke="none"/>'
         elif happy:
             eyes += f'<path d="M{x-8} 78q8 -16 16 0" fill="none"/>'
         elif blink or rest:
             eyes += f'<path d="M{x-8} 75q8 7 16 0" fill="none"/>'
         else:
-            eyes += f'<ellipse cx="{x}" cy="74" rx="8" ry="10" fill="{ink}"/>'
-            eyes += f'<circle cx="{x-3}" cy="70" r="3" fill="#fff" stroke="none"/>'
-            eyes += f'<circle cx="{x+3}" cy="78" r="1.5" fill="#fff" stroke="none" opacity=".85"/>'
+            eyes += f'<ellipse cx="{x}" cy="74" rx="10" ry="11.5" fill="#fffaf0" stroke-width="2.4"/>'
+            eyes += f'<ellipse cx="{px}" cy="{py}" rx="6.4" ry="8.4" fill="{ink}" stroke="none"/>'
+            eyes += f'<circle cx="{px-2.2}" cy="{py-3}" r="2.6" fill="#fff" stroke="none"/>'
+            eyes += f'<circle cx="{px+2.4}" cy="{py+3.2}" r="1.4" fill="#fff" stroke="none" opacity=".85"/>'
     if angry:
         eyes += f'<path d="M88 62L111 72M172 62L149 72" fill="none" stroke="{ink}" stroke-width="4.4"/>'
 

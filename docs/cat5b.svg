@@ -24,7 +24,7 @@
       <path d="M125 82h10l-5 5Z" fill="#ff7e9d" stroke-width="2.5"/>
       <path d="M130 87q-3 10 -11 5M130 87q3 10 11 5" fill="none" stroke-width="3"/>
       <path d="M75 79Q61 76 46 72M75 87Q61 88 46 93M185 79Q199 76 214 72M185 87Q199 88 214 93" fill="none" stroke-width="3"/>
-      <g stroke-width="3"><path d="M101 39Q127 -11 158 34L165 40Q130 30 96 41Z" fill="#7d6ee6"/><path d="M96 41q35 -11 69 -1l-3 9q-32 -8 -64 0Z" fill="#5c4cc4"/><path d="M130 14l3.5 7 7.5 1-5.5 5 1.5 7.5-7 -4-7 4 1.5 -7.5-5.5 -5 7.5 -1Z" fill="#ffdc77" stroke="none"/><circle cx="143" cy="31" r="2.2" fill="#a1efcf" stroke="none"/><circle cx="113" cy="30" r="2.2" fill="#ff9bb5" stroke="none"/></g>
+      <g stroke-width="3"></g>
     </g>
     <path d="M55 118H205Q211 118 212 124L218 144Q219 151 211 151H49Q41 151 42 144L48 124Q49 118 55 118Z" fill="#797097"/>
     <path d="M54 121H206" stroke="#a79bd0" stroke-width="1.6" opacity=".55"/>
