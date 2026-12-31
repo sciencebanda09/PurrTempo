@@ -88,9 +88,24 @@ jobs:
           path: binaries
       - run: |
           cd extension
-          zip ../binaries/PurrTempo-Guard.zip *
+          zip -r ../binaries/PurrTempo-Guard.zip *
           cd ../binaries
+          python3 - <<'PY'
+          import zipfile
+          z = zipfile.ZipFile("PurrTempo-Guard.zip")
+          required = {"manifest.json", "guard.js", "popup.html", "popup.js", "worker.js",
+                      "icons/icon16.png", "icons/icon32.png", "icons/icon48.png", "icons/icon128.png", "icons/icon.ico"}
+          missing = required - set(z.namelist())
+          if missing or z.testzip():
+              raise SystemExit(f"bad extension zip: missing={sorted(missing)}")
+          print("Extension zip OK:", len(z.namelist()), "entries")
+          PY
           sha256sum PurrTempo-* > SHA256SUMS.txt
-          gh release create "$GITHUB_REF_NAME" --verify-tag --title "PurrTempo $GITHUB_REF_NAME" --notes-file ../RELEASE.md ./*
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release edit "$GITHUB_REF_NAME" --title "PurrTempo $GITHUB_REF_NAME" --notes-file ../RELEASE.md
+            gh release upload "$GITHUB_REF_NAME" ./* --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" --verify-tag --title "PurrTempo $GITHUB_REF_NAME" --notes-file ../RELEASE.md ./*
+          fi
         env:
           GH_TOKEN: ${{ github.token }}
